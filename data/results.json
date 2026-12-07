@@ -1,0 +1,225 @@
+{
+ "window": [
+  "2018-01-02",
+  "2026-12-04"
+ ],
+ "days_per_fund": 2244,
+ "funds": {
+  "LQD": {
+   "mean_abs_prem_by_year": {
+    "2018": 12.5,
+    "2019": 16.3,
+    "2020": 46.2,
+    "2021": 10.3,
+    "2022": 21.3,
+    "2023": 15.6,
+    "2024": 7.6,
+    "2025": 6.4,
+    "2026": 4.8
+   },
+   "min_prem": [
+    "2020-03-19",
+    -508
+   ],
+   "max_prem": [
+    "2020-03-25",
+    504
+   ],
+   "nav_response_2020": [
+    0.45,
+    0.22,
+    0.08
+   ],
+   "nav_response_other_years": [
+    0.9,
+    0.05,
+    0.02
+   ],
+   "big_gap_days": 23,
+   "big_gap_avg_bp": 238,
+   "big_gap_5d_nav_toward_bp": 285,
+   "big_gap_5d_px_toward_bp": -51,
+   "big_gap_left_after_5d_bp": 3,
+   "holiday_mean_abs_prem_2018_2023": 54,
+   "holiday_mean_abs_navret_2018_2023": 2.5,
+   "holiday_mean_abs_prem_2024_2026": 19,
+   "holiday_mean_abs_navret_2024_2026": 7.8,
+   "normal_day_mean_abs_prem": 15.6,
+   "lag_model_coefs": [
+    5.402,
+    0.112,
+    0.456
+   ],
+   "mar_apr_2020_mean_abs_raw": 139,
+   "mar_apr_2020_mean_abs_adjusted": 80,
+   "shares_out_2020": {
+    "2020-03-02": 250300000,
+    "2020-03-23": 262700000,
+    "2020-04-30": 357800000
+   },
+   "nav_2020-04-30": 129.13
+  },
+  "HYG": {
+   "mean_abs_prem_by_year": {
+    "2018": 23.9,
+    "2019": 22.6,
+    "2020": 46.7,
+    "2021": 16.0,
+    "2022": 36.7,
+    "2023": 24.1,
+    "2024": 17.8,
+    "2025": 17.1,
+    "2026": 14.1
+   },
+   "min_prem": [
+    "2022-10-10",
+    -166
+   ],
+   "max_prem": [
+    "2020-04-09",
+    459
+   ],
+   "nav_response_2020": [
+    0.59,
+    0.23,
+    0.08
+   ],
+   "nav_response_other_years": [
+    0.61,
+    0.2,
+    0.08
+   ],
+   "big_gap_days": 34,
+   "big_gap_avg_bp": 158,
+   "big_gap_5d_nav_toward_bp": 47,
+   "big_gap_5d_px_toward_bp": 98,
+   "big_gap_left_after_5d_bp": 12,
+   "holiday_mean_abs_prem_2018_2023": 65,
+   "holiday_mean_abs_navret_2018_2023": 3.9,
+   "holiday_mean_abs_prem_2024_2026": 31,
+   "holiday_mean_abs_navret_2024_2026": 5.9,
+   "normal_day_mean_abs_prem": 24.2,
+   "lag_model_coefs": [
+    9.74,
+    0.473,
+    0.455
+   ],
+   "mar_apr_2020_mean_abs_raw": 106,
+   "mar_apr_2020_mean_abs_adjusted": 52,
+   "shares_out_2020": {
+    "2020-03-02": 157000000,
+    "2020-03-23": 192100000,
+    "2020-04-30": 244700000
+   },
+   "nav_2020-04-30": 78.99
+  },
+  "AGG": {
+   "mean_abs_prem_by_year": {
+    "2018": 6.0,
+    "2019": 7.0,
+    "2020": 19.0,
+    "2021": 3.4,
+    "2022": 6.5,
+    "2023": 5.7,
+    "2024": 3.5,
+    "2025": 3.4,
+    "2026": 3.1
+   },
+   "min_prem": [
+    "2020-03-12",
+    -443
+   ],
+   "max_prem": [
+    "2023-10-09",
+    106
+   ],
+   "nav_response_2020": [
+    0.4,
+    0.17,
+    -0.02
+   ],
+   "nav_response_other_years": [
+    0.95,
+    0.03,
+    0.01
+   ],
+   "big_gap_days": 10,
+   "big_gap_avg_bp": 222,
+   "big_gap_5d_nav_toward_bp": 67,
+   "big_gap_5d_px_toward_bp": 98,
+   "big_gap_left_after_5d_bp": 59,
+   "holiday_mean_abs_prem_2018_2023": 27,
+   "holiday_mean_abs_navret_2018_2023": 1.9,
+   "holiday_mean_abs_prem_2024_2026": 5,
+   "holiday_mean_abs_navret_2024_2026": 11.3,
+   "normal_day_mean_abs_prem": 6.3,
+   "lag_model_coefs": [
+    3.281,
+    0.009,
+    0.236
+   ],
+   "mar_apr_2020_mean_abs_raw": 72,
+   "mar_apr_2020_mean_abs_adjusted": 57,
+   "shares_out_2020": {
+    "2020-03-02": 656900000,
+    "2020-03-23": 598000000,
+    "2020-04-30": 607200000
+   },
+   "nav_2020-04-30": 117.15
+  },
+  "TLT": {
+   "mean_abs_prem_by_year": {
+    "2018": 11.7,
+    "2019": 11.6,
+    "2020": 26.6,
+    "2021": 4.7,
+    "2022": 8.2,
+    "2023": 10.1,
+    "2024": 5.6,
+    "2025": 5.0,
+    "2026": 4.1
+   },
+   "min_prem": [
+    "2020-03-11",
+    -498
+   ],
+   "max_prem": [
+    "2023-10-09",
+    239
+   ],
+   "nav_response_2020": [
+    0.89,
+    0.1,
+    0.03
+   ],
+   "nav_response_other_years": [
+    0.97,
+    0.02,
+    0.0
+   ],
+   "big_gap_days": 13,
+   "big_gap_avg_bp": 230,
+   "big_gap_5d_nav_toward_bp": 153,
+   "big_gap_5d_px_toward_bp": 14,
+   "big_gap_left_after_5d_bp": 65,
+   "holiday_mean_abs_prem_2018_2023": 67,
+   "holiday_mean_abs_navret_2018_2023": 1.8,
+   "holiday_mean_abs_prem_2024_2026": 10,
+   "holiday_mean_abs_navret_2024_2026": 19.0,
+   "normal_day_mean_abs_prem": 9.5,
+   "lag_model_coefs": [
+    4.194,
+    0.051,
+    -0.035
+   ],
+   "mar_apr_2020_mean_abs_raw": 87,
+   "mar_apr_2020_mean_abs_adjusted": 86,
+   "shares_out_2020": {
+    "2020-03-02": 136900000,
+    "2020-03-23": 107400000,
+    "2020-04-30": 115200000
+   },
+   "nav_2020-04-30": 167.47
+  }
+ }
+}

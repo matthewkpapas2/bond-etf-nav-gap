@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bond ETF price vs NAV: which one is wrong?</title>
+<meta name="claude:search" content="A one-page data case study on bond ETF premiums and discounts to NAV for four large iShares funds from 2018 to 2026. A reader skims key numbers, a two-panel chart of price versus NAV in March and April 2020 with hover values, and a table comparing how fast each fund's NAV catches up. It reads like a printed research memo in black serif type with blue and orange chart lines.">
+<style>{{FONTS}}</style>
+<style>
+:root{
+  --paper:#ffffff; --ink:#151515; --soft:#555; --hair:#d6d6d6; --rule:#999;
+  --px:#257de0; --nav:#f47230; --gapbar:#b9b9b9;
+  --f:"Source Serif 4", Georgia, serif; --m:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.42;padding:32px 16px}
+.memo{max-width:760px;margin:0 auto}
+h1{font-size:25px;line-height:1.18;margin:0 0 4px;text-wrap:balance}
+.by{color:var(--soft);font-size:13.5px;margin:0 0 12px;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+h2{font-size:15px;margin:14px 0 3px}
+p{margin:0 0 7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--hair);margin:10px 0 12px}
+.stat{padding:2px 12px 9px 0}
+.stat + .stat{padding-left:12px;border-left:1px solid var(--hair)}
+.num{font-family:var(--m);font-weight:500;font-size:19px;letter-spacing:-.3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cap{font-size:12.5px;color:var(--soft);line-height:1.3;margin-top:2px}
+figure{margin:4px 0 2px;position:relative}
+figure svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--f)}
+svg .ax{font-family:var(--m);font-size:10px;fill:#777}
+svg .ttl{font-size:11.5px;font-weight:600;fill:var(--ink)}
+svg .ann{font-size:10.5px;fill:var(--soft);font-style:italic}
+svg .lab{font-size:11.5px;font-weight:600;fill:var(--ink)}
+svg .lab2{font-size:10.5px;fill:var(--soft)}
+svg .grid{stroke:#ececec;stroke-width:1}
+svg .zero{stroke:#999;stroke-width:1}
+svg .evt{stroke:#999;stroke-width:1;stroke-dasharray:3 3}
+svg .px{fill:none;stroke:var(--px);stroke-width:2;stroke-linejoin:round}
+svg .nav{fill:none;stroke:var(--nav);stroke-width:2;stroke-linejoin:round}
+svg .gap{fill:var(--gapbar)}
+svg .adj{fill:none;stroke:var(--px);stroke-width:1.6;stroke-linejoin:round}
+svg .xh{stroke:#444;stroke-width:1}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--soft);margin:2px 0 0 46px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:5px}
+.legend i.bar{height:9px;width:7px;border-radius:1px}
+#tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #bbb;padding:5px 7px;font-size:12px;line-height:1.35;font-family:var(--m);display:none;white-space:nowrap}
+figcaption{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.3}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cols > *{min-width:0}
+ul{margin:0 0 6px;padding-left:17px}
+li{margin:0 0 5px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+th,td{text-align:right;padding:3px 6px;vertical-align:bottom}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-weight:600;line-height:1.2;border-bottom:1px solid var(--ink)}
+thead tr.grp th{border-bottom:1px solid var(--hair);font-weight:600;font-size:12px;color:var(--soft);text-align:center}
+thead tr.grp th:first-child{border-bottom:none}
+table{border-top:1.5px solid var(--ink)}
+tbody td{border-bottom:1px solid var(--hair)}
+tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
+.note{font-size:12px;color:var(--soft)}
+.idea{border-left:3px solid var(--px);padding:2px 0 2px 11px;margin:6px 0 8px}
+.foot{margin-top:10px;padding-top:7px;border-top:1px solid var(--rule);font-size:12px;color:var(--soft)}
+.foot a{color:inherit}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+  .cols{grid-template-columns:1fr}
+  table{min-width:600px}
+}
+@page{size:letter;margin:0.35in 0.5in}
+@media print{
+  body{padding:0;font-size:8.5pt;line-height:1.26}
+  .memo{max-width:none}
+  h1{font-size:15.5pt}
+  .by{font-size:8.3pt;margin-bottom:6pt;padding-bottom:5pt}
+  h2{font-size:9.2pt;margin:6pt 0 1.5pt}
+  p{margin-bottom:3.5pt}
+  .stats{margin:5pt 0 6pt}
+  .num{font-size:12.5pt}
+  .cap,.note,figcaption,.legend,.foot{font-size:7.6pt}
+  table{font-size:8pt;min-width:0}
+  th,td{padding:1.8pt 4pt}
+  li{margin-bottom:2.5pt}
+  .cols{gap:0.2in}
+  figure svg{max-height:2.5in;width:auto;max-width:100%;margin:0 auto}
+  
+  #tip,.screen{display:none!important}
+  svg rect,.legend i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="memo">
+  <h1>When a bond ETF trades at a discount, which price is wrong?</h1>
+  <p class="by">Matthew Papas · Tufts University, Computer Science and Applied Math (2029) · December 7, 2026<br>
+  Daily closing price vs official NAV for four large iShares bond ETFs, Jan 2018 to Dec 4, 2026 ({{DAYS}} trading days each).</p>
+
+  <p>Every ETF posts a daily premium or discount: its closing price against its net asset value. A bond fund's NAV comes from bond quotes that can trail the market, especially in a selloff. I pulled nine years of both for LQD, HYG, AGG and TLT to see how much of the gap is mispricing and how much is the NAV running behind. For LQD in March 2020, it was mostly the NAV.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">{{LQD_MIN}} → +{{LQD_MAX}} bp</div><div class="cap">LQD went from a 5% discount to a 5% premium in four trading days (Mar 19 to 25, 2020).</div></div>
+    <div class="stat"><div class="num">{{BIG_NAV}} vs −{{BIG_PX}} bp</div><div class="cap">After LQD's {{BIG_N}} days with a gap over 1%: NAV's move toward the price over 5 days, vs the price's.</div></div>
+    <div class="stat"><div class="num">{{R20}}%</div><div class="cap">Share of a day's LQD price move that reached same-day NAV in 2020 ({{ROTH}}% in other years).</div></div>
+    <div class="stat"><div class="num">{{HOL_A}} → {{HOL_B}} bp</div><div class="cap">LQD's average gap on bond-market holidays, 2018–23 vs 2024–26. A normal day is {{NORM}} bp.</div></div>
+  </div>
+
+  <figure>
+    {{SVG}}
+    <div class="legend"><span><i style="background:var(--px)"></i>ETF closing price</span><span><i style="background:var(--nav)"></i>NAV (iShares)</span><span><i class="bar" style="background:var(--gapbar)"></i>Published-style gap</span><span><i style="background:var(--px);height:1.6px"></i>Gap left after the lag model (below)</span></div>
+    <div id="tip"></div>
+    <figcaption>The price fell first and recovered first, and the NAV followed a few days later both times.<span class="screen"> Hover for daily values.</span></figcaption>
+  </figure>
+
+  <div class="cols">
+    <div>
+      <h2>What the data says</h2>
+      <ul>
+        <li><b>For LQD, the gap closes by NAV catching up.</b> After its {{BIG_N}} big-gap days (average {{BIG_AVG}} bp), {{BIG_LEFT}} bp was left five days later, all of it closed by NAV. For HYG and AGG the price did more of the work.</li>
+        <li><b>Bond-market holidays make the lag obvious.</b> On Columbus Day and Veterans Day stocks trade but bonds don't. In 2018–23, LQD's NAV moved {{HOL_NAV}} bp on those days while its gap averaged {{HOL_A}} bp. Since 2024 NAVs move on those days and the gap fell to {{HOL_B}} bp (TLT: {{TLT_HOL_A}} → {{TLT_HOL_B}}), so the easy case looks already fixed.</li>
+        <li><b>Arbitrage showed up in the share count.</b> LQD created {{CREATED_M}}M new shares (about ${{CREATED_BN}}B at NAV) between Mar 23 and Apr 30, 2020, while it traded at a premium on {{PD}} of {{AD}} days.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>One small idea</h2>
+      <div class="idea">
+        <p>The premium/discount history every ETF must post treats a stale-NAV gap like a real one. A lag-adjusted gap beside it would make stress days easier to read.</p>
+        <p>A two-term version (expected gap = {{B1}} × today's price move + {{B2}} × yesterday's gap), fit only on 2018–19, cuts LQD's average March–April 2020 gap from {{ADJ_RAW}} to {{ADJ_NEW}} bp out of sample, and HYG's from {{HADJ_RAW}} to {{HADJ_NEW}}. It explains nothing for TLT, whose 2020 gaps were not a lag story.</p>
+      </div>
+      <p class="note">Jane Street prices this intraday with far better inputs than mine. This was my way of learning the mechanics from public data.</p>
+    </div>
+  </div>
+
+  <h2>How fast each fund's NAV absorbs its own price</h2>
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr class="grp"><th></th><th colspan="2">Avg |gap|, bp</th><th colspan="2">Price move in same-day NAV</th><th></th><th colspan="3">Next 5 days after a ≥1% gap, bp</th></tr>
+      <tr><th>Fund</th><th>2019</th><th>2026</th><th>Other years</th><th>2020</th><th>Days ≥1%</th><th>NAV toward price</th><th>Price toward NAV</th><th>Gap left</th></tr>
+    </thead>
+    <tbody>{{ROWS}}</tbody>
+  </table>
+  </div>
+  <p class="note">LQD: investment-grade corporates. HYG: high-yield corporates. AGG: total US bond market. TLT: 20+ year Treasuries. "Same-day NAV" is the slope of daily NAV return on daily price return. In 2020 another {{R20_LAG}}% of LQD's price move reached its NAV over the next two days.</p>
+  <p class="note"><b>What I can't see:</b> I used last-trade closes from Yahoo Finance, while iShares computes its official premium from the closing bid/ask midpoint, so my gaps are noisier on quiet days. I don't have intraday quotes, TRACE bond trades or creation basket costs, and the lag model is deliberately simple: a test of the idea, not a pricing model.</p>
+
+  <p class="foot">Sources: daily NAV and shares outstanding from each fund's iShares data file (ishares.com, "Historical" sheet); unadjusted daily closes from Yahoo Finance. Every number on this page comes from one script (<code>analyze.py</code>) run over that public data. Code and data are linked in my email.</p>
+</main>
+<script>
+(function(){
+  const P={{PTS}};
+  const svg=document.querySelector('figure svg'), hit=document.getElementById('hit'), xh=document.getElementById('xh'), tip=document.getElementById('tip'), fig=document.querySelector('figure');
+  const vb=svg.viewBox.baseVal, L=46, R=12, n=P.length, xw=(vb.width-L-R)/(n-1);
+  function show(e){
+    const r=svg.getBoundingClientRect(), sx=(e.clientX-r.left)*vb.width/r.width;
+    const i=Math.max(0,Math.min(n-1,Math.round((sx-L)/xw))), x=L+i*xw, p=P[i];
+    xh.setAttribute('x1',x); xh.setAttribute('x2',x); xh.setAttribute('visibility','visible');
+    tip.innerHTML=`<b>${p[0]}, 2020</b><br>Price $${p[1].toFixed(2)}<br>NAV&nbsp;&nbsp; $${p[2].toFixed(2)}<br>Gap&nbsp;&nbsp; ${p[3]>0?'+':''}${p[3]} bp<br>Adj.&nbsp; ${p[4]>0?'+':''}${p[4]} bp`;
+    tip.style.display='block';
+    const fr=fig.getBoundingClientRect(), px=x*r.width/vb.width+(r.left-fr.left);
+    tip.style.left=(px+tip.offsetWidth+16>fr.width? px-tip.offsetWidth-10 : px+10)+'px';
+    tip.style.top=(30)+'px';
+  }
+  hit.addEventListener('pointermove',show);
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';xh.setAttribute('visibility','hidden')});
+})();
+</script>
+</body>
+</html>
