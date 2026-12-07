@@ -146,7 +146,7 @@ tbody tr:last-child td{border-bottom:1.5px solid var(--ink)}
   <p class="note">LQD: investment-grade corporates. HYG: high-yield corporates. AGG: total US bond market. TLT: 20+ year Treasuries. "Same-day NAV" is the slope of daily NAV return on daily price return. In 2020 another 30% of LQD's price move reached its NAV over the next two days.</p>
   <p class="note"><b>What I can't see:</b> I used last-trade closes from Yahoo Finance, while iShares computes its official premium from the closing bid/ask midpoint, so my gaps are noisier on quiet days. I don't have intraday quotes, TRACE bond trades or creation basket costs, and the lag model is deliberately simple: a test of the idea, not a pricing model.</p>
 
-  <p class="foot">Sources: daily NAV and shares outstanding from each fund's iShares data file (ishares.com, "Historical" sheet); unadjusted daily closes from Yahoo Finance. Every number on this page comes from one script (<code>analyze.py</code>) run over that public data. Code and data are linked in my email.</p>
+  <p class="foot">Sources: daily NAV and shares outstanding from each fund's iShares data file (ishares.com, "Historical" sheet); unadjusted daily closes from Yahoo Finance. Every number on this page comes from one script (<code>analyze.py</code>) run over that public data. Code and data: <a href="https://github.com/matthewkpapas2/bond-etf-nav-gap">github.com/matthewkpapas2/bond-etf-nav-gap</a>.</p>
 </main>
 <script>
 (function(){
